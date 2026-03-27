@@ -1,0 +1,35 @@
+quarkus:
+  http:
+    port: 9019
+  log:
+    console:
+      format: '[${quarkus.application.name}-${remote-log-env}] %d{yyyy-MM-dd HH:mm:ss} %-5p [%c{2.}] (%t) %s%e%n'
+    category:
+      "cl.forum":
+        level: DEBUG
+  application:
+    version: v1
+  swagger-ui:
+    always-include: true
+  smallrye-openapi:
+    path: /swagger
+  datasource:
+    db-kind: mssql
+    username: ${BD_USER_CREAM_DB:creamuser01}
+    password: ${BD_PASS_CREAM_DB:Cu78ad2k9S3}
+    jdbc:
+      url: ${BD_CONN_GENERAL:jdbc:sqlserver://lstb1_creamdb.forum.local:1433;databaseName=creamdb;encrypt=false}
+      min-size: 0
+      max-size: 50
+      idle-removal-interval: 1M
+# store-procedures
+spGetGestiones: SpGetParameterByCode
+spResumeCollectorFilter: sp_resume_collector_filter
+SpChangeStatusPayment: sp_change_status_payment
+spGetCobrosReintentos: sp_get_cobros_reintentos
+spCobrosPagadosMachiNok: sp_cobros_pagados_machi_nok
+SpGetCollectorFilter: SpGetCollectorFilter
+#log centralizado
+remote-log-env: ${ENVIRONMENT_AMBIENTE:local}
+remote-log-host: ${ENVIRONMENT_REMOTE_LOG_HOST:10.20.250.245}
+remote-log-port: ${ENVIRONMENT_REMOTE_LOG_PORT:24224}
